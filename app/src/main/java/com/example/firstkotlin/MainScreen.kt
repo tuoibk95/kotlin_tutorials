@@ -1,14 +1,15 @@
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.navigator.Navigator
 import com.example.firstkotlin.App.BottomNavItem
@@ -37,7 +38,7 @@ fun MainScreenWithBottomNav() {
                             },
                             icon = {
                                 Icon(
-                                    imageVector = item.icon,
+                                    painter = painterResource(item.icon),
                                     contentDescription = item.title,
                                     tint = if (isSelected) Color(0xFF0073E6) else Color.Gray
                                 )
@@ -49,7 +50,10 @@ fun MainScreenWithBottomNav() {
                                     color = if (isSelected) Color(0xFF0073E6) else Color.Gray
                                 )
                             },
-                            alwaysShowLabel = true
+                            alwaysShowLabel = true,
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = Color.Transparent
+                            )
                         )
                     }
                 }

@@ -1,0 +1,31 @@
+package com.example.firstkotlin.App.water
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun StatelessCounter(count: Int, onIncrement: () -> Unit, modifier: Modifier= Modifier) {
+    Column {
+        if(count > 0) {
+            Text(text = "You've had $count glasses.")
+        }
+        Button(onClick = onIncrement, Modifier.padding(top = 8.dp), enabled = count < 10) {
+            Text("Add one")
+        }
+    }
+}
+
+@Composable
+fun StatefulCounter(
+    modifier: Modifier = Modifier,
+    count: Int,
+    onIncrement: () -> Unit
+) {
+//    var count by rememberSaveable { mutableStateOf(0) }
+    StatelessCounter(count, onIncrement, modifier)
+}

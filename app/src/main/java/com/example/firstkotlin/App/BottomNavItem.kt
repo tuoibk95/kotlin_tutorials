@@ -1,21 +1,17 @@
 package com.example.firstkotlin.App
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.ui.graphics.vector.ImageVector
 import cafe.adriel.voyager.core.screen.Screen
 import com.example.firstkotlin.HomeScreen
+import com.example.firstkotlin.R
 
 sealed class BottomNavItem(
     val title: String,
-    val icon: ImageVector,
+    val icon: Int,
     val screen: Screen
 ) {
-    object Orders : BottomNavItem("Đơn hàng", Icons.Default.Add, OrderScreen)
-    object Home : BottomNavItem("Trang chủ", Icons.Default.Home, HomeScreen)
-    object More : BottomNavItem("Khác", Icons.Default.MoreVert, MoreScreen)
+    object Orders : BottomNavItem("Đơn hàng", R.drawable.ic_warehouse, OrderScreen)
+    object Home : BottomNavItem("Trang chủ", R.drawable.ic_home, HomeScreen)
+    object More : BottomNavItem("Khác", R.drawable.ic_more, MoreScreen)
 
     companion object {
         val items = listOf(Orders, Home, More)
