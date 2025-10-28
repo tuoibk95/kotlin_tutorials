@@ -26,6 +26,5 @@ fun StatefulCounter(
     count: Int,
     onIncrement: () -> Unit
 ) {
-//    var count by rememberSaveable { mutableStateOf(0) }
     StatelessCounter(count, onIncrement, modifier)
 }

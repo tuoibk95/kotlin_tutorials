@@ -1,6 +1,5 @@
 package com.example.firstkotlin.App
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +21,6 @@ object OrderScreen : Screen {
             verticalArrangement = Arrangement.Center
         ) {
             Text("Màn hình Đơn hàng", modifier = Modifier.padding(20.dp))
-            Log.e("OrderScreen", "OrderScreen Content")
             WellnessScreen(modifier = Modifier)
         }
     }
